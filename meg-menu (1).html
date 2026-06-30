@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEG | Digital Menu</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.4.3/tailwind.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Archivo Black', sans-serif; }
+  ::-webkit-scrollbar { display: none; }
+  * { -ms-overflow-style: none; scrollbar-width: none; }
+  .tab-active {
+    background: #000;
+    color: #fff;
+  }
+  .tab-inactive {
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+  }
+  .grain {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  .item-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .item-card:active { transform: scale(0.98); }
+</style>
+</head>
+<body class="bg-white text-black pb-28">
+
+<!-- HERO -->
+<header class="bg-black text-white relative overflow-hidden grain">
+  <div class="max-w-md mx-auto px-5 pt-8 pb-7">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 class="font-display text-5xl tracking-tight leading-none">MEG</h1>
+        <p class="mt-2 text-sm text-white/70 max-w-[200px] leading-snug">"Bite Into Joy, Experience our MEGic Today!"</p>
+      </div>
+      <div class="bg-white p-1.5 rounded-md shadow-[4px_4px_0_0_#ffffff33] shrink-0">
+        <img id="qr-code" alt="Scan to view this menu" class="w-[72px] h-[72px] block" />
+      </div>
+    </div>
+  </div>
+  <div class="h-2 w-full bg-white"></div>
+</header>
+
+<!-- SEARCH -->
+<div class="max-w-md mx-auto px-5 pt-4">
+  <div class="relative">
+    <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-black/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+    <input id="search" type="text" placeholder="Search the menu..."
+      class="w-full bg-white border-2 border-black rounded-full pl-11 pr-4 py-3 text-sm font-medium placeholder-black/40 focus:outline-none focus:ring-2 focus:ring-black"/>
+  </div>
+</div>
+
+<!-- STICKY TABS -->
+<nav id="tabs" class="sticky top-0 z-30 bg-white pt-4 pb-3 mt-2 border-b-4 border-black">
+  <div class="max-w-md mx-auto px-5">
+    <div class="flex gap-2 overflow-x-auto pb-1">
+      <button data-tab="main-eats" class="tab-btn tab-active whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide">Main Eats</button>
+      <button data-tab="light-eats" class="tab-btn tab-inactive whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide">Light Eats</button>
+      <button data-tab="wraps" class="tab-btn tab-inactive whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide">Wraps</button>
+      <button data-tab="meal" class="tab-btn tab-inactive whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide">Make it Meal</button>
+      <button data-tab="addon" class="tab-btn tab-inactive whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide">Add-on</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MENU CONTENT -->
+<main class="max-w-md mx-auto px-5 mt-5">
+
+  <!-- MAIN EATS -->
+  <section data-section="main-eats">
+    <h2 class="font-display text-xl mb-1">MAIN EATS</h2>
+    <p class="text-xs uppercase tracking-widest text-black/50 font-bold mb-3">— Beef —</p>
+    <div class="space-y-3 mb-7">
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="meg classic" data-desc="signature black bun, american cheese slice, secret meg sauce, grilled onions, pickles & lettuce">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">MEG CLASSIC</h3>
+          <span class="font-display text-base shrink-0">829.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">Signature black bun, American cheese slice, secret MEG sauce, grilled onions, pickles & lettuce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="shroom melt" data-desc="american cheese slice, shroom m sauce, lettuce & a touch of honey mustard">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">SHROOM MELT</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">American cheese slice, shroom M sauce, lettuce & a touch of honey mustard</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="smokehouse" data-desc="american cheese slice, secret meg sauce, smokey bbq sauce, pastrami, onion rings & lettuce">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">SMOKEHOUSE</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">American cheese slice, secret MEG sauce, smokey BBQ sauce, pastrami, onion rings & lettuce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="salsa jalapeno" data-desc="american cheese slice, salsa sauce, cheese sauce, nachos, jalapenos & lettuce">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">SALSA JALAPENO</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">American cheese slice, salsa sauce, cheese sauce, nachos, jalapenos & lettuce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="philly cheesesteak" data-desc="american cheese slice, garlic mayo sauce, grilled vegetables, capsicum & a touch of honey mustard">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">PHILLY CHEESESTEAK</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">American cheese slice, garlic mayo sauce, grilled vegetables, capsicum & a touch of honey mustard</p>
+      </div>
+    </div>
+
+    <p class="text-xs uppercase tracking-widest text-black/50 font-bold mb-3">— Chicken —</p>
+    <div class="space-y-3">
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="tangy mustard" data-desc="house fried patty, american cheese, onion, tomato, lettuce, tangy mustard sauce">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">TANGY MUSTARD</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">House fried patty, American cheese, onion, tomato, lettuce, tangy mustard sauce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="parmesan" data-desc="house fried patty, melted cheese over patty in house marinara sauce & basil mayo">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">PARMESAN</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">House fried patty, melted cheese over patty in house marinara sauce & basil mayo</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="peri peri" data-desc="house grilled chicken, american cheese slice, hot peri sauce, sriracha sauce, fresh tomatoes & onions">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">PERI PERI</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">House grilled chicken, American cheese slice, hot peri sauce, sriracha sauce, fresh tomatoes & onions</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="flaming hot" data-desc="house fried patty, american cheese slice, chipotle sauce, jalapenos, lettuce & cheesy sauce">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">FLAMING HOT</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">House fried patty, American cheese slice, chipotle sauce, jalapenos, lettuce & cheesy sauce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="chicken fillet" data-desc="house fried patty, american cheese slice, tangy sriracha sauce & lettuce">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">CHICKEN FILLET</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">House fried patty, American cheese slice, tangy sriracha sauce & lettuce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="southern fried" data-desc="house fried thigh patty, chipotle sauce, lettuce & a touch of honey mustard">
+        <div class="flex justify-between gap-3">
+          <h3 class="font-bold text-base">SOUTHERN FRIED</h3>
+          <span class="font-display text-base shrink-0">799.00</span>
+        </div>
+        <p class="text-sm text-black/60 mt-1">House fried thigh patty, chipotle sauce, lettuce & a touch of honey mustard</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHT EATS -->
+  <section data-section="light-eats" class="hidden">
+    <h2 class="font-display text-xl mb-3">LIGHT EATS</h2>
+    <div class="space-y-3">
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="chicken tenders 3pcs" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">CHICKEN TENDERS 3PCS</h3><span class="font-display text-base shrink-0">499.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="mashed potatoes" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">MASHED POTATOES</h3><span class="font-display text-base shrink-0">349.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="peri peri strips" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">PERI PERI STRIPS</h3><span class="font-display text-base shrink-0">549.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="mozzarella sticks" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">MOZZARELLA STICKS</h3><span class="font-display text-base shrink-0">599.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="nachos" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">NACHOS</h3><span class="font-display text-base shrink-0">549.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="chicken taco 2pcs" data-desc="tangy sriracha sauce, salsa sauce on top & lettuce">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">CHICKEN TACO 2PCS</h3><span class="font-display text-base shrink-0">699.00</span></div>
+        <p class="text-sm text-black/60 mt-1">Tangy sriracha sauce, salsa sauce on top & lettuce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="beef taco 2pcs" data-desc="secret meg sauce, lettuce, salsa sauce on top">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">BEEF TACO 2PCS</h3><span class="font-display text-base shrink-0">699.00</span></div>
+        <p class="text-sm text-black/60 mt-1">Secret MEG sauce, lettuce, salsa sauce on top</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRAPS -->
+  <section data-section="wraps" class="hidden">
+    <h2 class="font-display text-xl mb-3">WRAPS</h2>
+    <div class="space-y-3">
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="chipotle wrap" data-desc="tortilla bread, fries, jalapenos, lettuce, filled with chipotle sauce">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">CHIPOTLE WRAP</h3><span class="font-display text-base shrink-0">799.00</span></div>
+        <p class="text-sm text-black/60 mt-1">Tortilla bread, fries, jalapenos, lettuce, filled with chipotle sauce</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="garlic mayo wrap" data-desc="tortilla bread, in house garlic sauce, lettuce, pickles, red cabbage & onions">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">GARLIC MAYO WRAP</h3><span class="font-display text-base shrink-0">799.00</span></div>
+        <p class="text-sm text-black/60 mt-1">Tortilla bread, in house garlic sauce, lettuce, pickles, red cabbage & onions</p>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="honey mustard wrap" data-desc="tortilla bread, in house honey mustard, lettuce, pickles, red cabbage & onions">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">HONEY MUSTARD</h3><span class="font-display text-base shrink-0">799.00</span></div>
+        <p class="text-sm text-black/60 mt-1">Tortilla bread, in house honey mustard, lettuce, pickles, red cabbage & onions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKE IT MEAL -->
+  <section data-section="meal" class="hidden">
+    <h2 class="font-display text-xl mb-3">MAKE IT MEAL</h2>
+    <div class="space-y-3">
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="fries & drink" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">FRIES & DRINK</h3><span class="font-display text-base shrink-0">249.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="fries & cheers" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">FRIES & CHEERS</h3><span class="font-display text-base shrink-0">450.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="curly fries & drinks" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">CURLY FRIES & DRINKS</h3><span class="font-display text-base shrink-0">349.00</span></div>
+      </div>
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="curly fries & cheers" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">CURLY FRIES & CHEERS</h3><span class="font-display text-base shrink-0">699.00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD-ON -->
+  <section data-section="addon" class="hidden">
+    <h2 class="font-display text-xl mb-3">ADD-ON</h2>
+    <div class="space-y-3">
+      <div class="item-card border-2 border-black rounded-2xl p-4" data-name="patty & cheese" data-desc="">
+        <div class="flex justify-between gap-3"><h3 class="font-bold text-base">PATTY & CHEESE</h3><span class="font-display text-base shrink-0">200.00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p id="no-results" class="hidden text-center text-black/40 text-sm py-10">No items match your search.</p>
+</main>
+
+<!-- WHATSAPP STICKY CTA -->
+<a id="whatsapp-btn" href="#" target="_blank" rel="noopener"
+  class="fixed bottom-0 left-0 right-0 z-40 bg-black text-white py-4 flex items-center justify-center gap-2 font-display text-base tracking-wide shadow-[0_-4px_12px_rgba(0,0,0,0.25)]">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.27-1.38a9.9 9.9 0 004.77 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.04c-.24.69-1.4 1.32-1.93 1.4-.49.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94 0-1.4.73-2.08 1-2.37.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.3-.28.46-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.26.13.43.19.5.3.07.11.07.62-.17 1.31z"/></svg>
+  Order on WhatsApp
+</a>
+
+<script>
+  // QR code pointing to the current page URL
+  document.getElementById('qr-code').src =
+    'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(window.location.href);
+
+  // WhatsApp link — replace number below with the real one
+  const whatsappNumber = '92300XXXXXXX';
+  document.getElementById('whatsapp-btn').href =
+    'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent("Hi MEG! I'd like to place an order 🍔");
+
+  // Tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('[data-section]');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => { b.classList.remove('tab-active'); b.classList.add('tab-inactive'); });
+      btn.classList.remove('tab-inactive'); btn.classList.add('tab-active');
+      const target = btn.dataset.tab;
+      sections.forEach(s => s.classList.toggle('hidden', s.dataset.section !== target));
+      document.getElementById('search').value = '';
+      filterItems('');
+      window.scrollTo({ top: document.getElementById('tabs').offsetTop - 10, behavior: 'smooth' });
+    });
+  });
+
+  // Search (searches across all sections, shows matching across categories)
+  const searchInput = document.getElementById('search');
+  const allCards = document.querySelectorAll('.item-card');
+  const noResults = document.getElementById('no-results');
+
+  function filterItems(query) {
+    query = query.trim().toLowerCase();
+    if (query === '') {
+      // restore tab-based visibility
+      const activeTab = document.querySelector('.tab-active').dataset.tab;
+      sections.forEach(s => s.classList.toggle('hidden', s.dataset.section !== activeTab));
+      allCards.forEach(c => c.classList.remove('hidden'));
+      noResults.classList.add('hidden');
+      return;
+    }
+    // show all sections, filter cards by match
+    sections.forEach(s => s.classList.remove('hidden'));
+    let anyVisible = false;
+    sections.forEach(section => {
+      let sectionHasMatch = false;
+      section.querySelectorAll('.item-card').forEach(card => {
+        const haystack = (card.dataset.name + ' ' + card.dataset.desc).toLowerCase();
+        const match = haystack.includes(query);
+        card.classList.toggle('hidden', !match);
+        if (match) { sectionHasMatch = true; anyVisible = true; }
+      });
+      section.classList.toggle('hidden', !sectionHasMatch);
+    });
+    noResults.classList.toggle('hidden', anyVisible);
+  }
+
+  searchInput.addEventListener('input', e => filterItems(e.target.value));
+</script>
+
+</body>
+</html>
